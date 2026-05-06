@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ProtonVPN AutoReconnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="noise"></div>
+  <div class="grid-bg"></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="badge">🛡️</div>
+    <h1>ProtonVPN<br><span class="accent">Auto<span class="outline">Reconnect</span></span></h1>
+    <p class="subtitle">Kein Abbruch mehr bei deinem Limit. Wähle die Datenmenge — das Skript reconnectet automatisch bevor der VPN abbricht.</p>
+
+    <!-- SLIDER -->
+    <div class="slider-box">
+      <div class="slider-label">
+        Reconnect-Limit: <span id="sliderVal" class="slider-val">3.0 GB</span>
+      </div>
+      <div class="slider-track-wrap">
+        <input type="range" id="limitSlider" min="0.5" max="10" step="0.5" value="3.0" class="slider" />
+        <div class="slider-marks">
+          <span>0.5</span><span>2</span><span>3.5</span><span>5</span><span>7.5</span><span>10 GB</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <a href="/download?limit=3.0" class="btn btn-primary" id="downloadBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Skript herunterladen (<span id="btnLimitLabel">3.0 GB</span>)
+      </a>
+      <a href="#setup" class="btn btn-ghost">Anleitung lesen ↓</a>
+    </div>
+    <div class="hero-meta">
+      <span>✦ Windows 10/11</span>
+      <span>✦ ProtonVPN GUI</span>
+      <span>✦ PowerShell</span>
+    </div>
+  </header>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="section-label">WIE ES FUNKTIONIERT</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>Überwacht Daten</h3>
+        <p>Das Skript prüft alle 10 Sekunden, wie viel Daten über den ProtonVPN-Adapter geflossen sind.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>Reconnect bei Limit</h3>
+        <p>Sobald ~3 GB erreicht sind, trennt es die VPN-Verbindung kurz und verbindet sich automatisch neu.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>Download läuft weiter</h3>
+        <p>Nach dem Reconnect läuft dein Epic Games / Steam Download einfach weiter — kein manuelles Eingreifen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETUP GUIDE -->
+  <section class="section" id="setup">
+    <div class="section-label">ANLEITUNG</div>
+    <h2 class="section-title">In 4 Schritten startklar</h2>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Skript herunterladen</h3>
+          <p>Klick auf den Download-Button oben. Die Datei heißt <code>ProtonVPN_AutoReconnect.ps1</code>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>PowerShell freischalten (einmalig)</h3>
+          <p>PowerShell als <strong>Administrator</strong> öffnen (Rechtsklick → "Als Admin") und einmalig eingeben:</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)" data-code="Set-ExecutionPolicy RemoteSigned">Kopieren</button>
+            <pre><code>Set-ExecutionPolicy RemoteSigned</code></pre>
+          </div>
+          <p class="hint">Mit <strong>J</strong> bestätigen. Das musst du nur einmal machen.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Auto-Connect in ProtonVPN aktivieren</h3>
+          <p>Öffne ProtonVPN → <strong>Einstellungen → Connection</strong> → <em>Auto-Connect</em> einschalten. So verbindet sich der VPN nach dem Reconnect selbstständig.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Skript starten & Download laufen lassen</h3>
+          <p>Rechtsklick auf <code>.ps1</code> → <em>"Mit PowerShell ausführen"</em>. Dann deinen Download starten. Das Skript zeigt live den Verbrauch an:</p>
+          <div class="code-block terminal">
+            <pre><code>[14:32:10] Verbrauch diese Session: 1.24 GB  |  Noch ~1792 MB bis Reconnect
+[14:32:20] Verbrauch diese Session: 1.51 GB  |  Noch ~1506 MB bis Reconnect
+[14:35:44] Limit erreicht – reconnecte VPN...
+[14:35:52] VPN reconnected. Zähler zurückgesetzt.</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CUSTOMIZE -->
+  <section class="section" id="customize">
+    <div class="section-label">ANPASSEN</div>
+    <h2 class="section-title">Einstellungen im Skript</h2>
+    <p class="section-sub">Öffne die <code>.ps1</code> Datei in einem Texteditor. Ganz oben findest du diese Variablen:</p>
+    <div class="code-block big">
+      <button class="copy-btn" onclick="copyCode(this)" data-code="$LimitGB        = 3.0   # Nach wieviel GB reconnecten&#10;$CheckInterval  = 10    # Prüfintervall in Sekunden&#10;$NetworkAdapter = &quot;ProtonVPN&quot;  # Name des VPN-Adapters">Kopieren</button>
+      <pre><code><span class="c"># ---- EINSTELLUNGEN ----</span>
+$LimitGB        = 3.0   <span class="c"># Nach wieviel GB reconnecten</span>
+$CheckInterval  = 10    <span class="c"># Prüfintervall in Sekunden</span>
+$NetworkAdapter = <span class="s">"ProtonVPN"</span>  <span class="c"># Name des VPN-Adapters</span></code></pre>
+    </div>
+    <div class="tips">
+      <div class="tip">💡 Bricht es schon vor 3,5 GB ab? Setze <code>$LimitGB = 2.8</code></div>
+      <div class="tip">💡 Funktioniert der Adapter-Name nicht? Öffne PowerShell und tippe <code>Get-NetAdapterStatistics</code> — such nach dem ProtonVPN Eintrag und kopiere den Namen.</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>ProtonVPN AutoReconnect Tool</span>
+      <span class="footer-sep">·</span>
+      <span>Nur zum Download — kein Account nötig</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
